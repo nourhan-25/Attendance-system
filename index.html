@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Attendance System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-light">
+
+
+    <nav class="navbar navbar-dark bg-dark shadow">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">🎓 Smart Attendance System</span>
+            <button id="exportBtn" class="btn btn-outline-light btn-sm">Export to Excel</button>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card text-white bg-success shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Present Students</h5>
+                        <h2 id="presentCount">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-warning shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Late Students</h5>
+                        <h2 id="lateCount">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-primary shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Scans Today</h5>
+                        <h2 id="totalCount">0</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Live Attendance Log</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Student Name</th>
+                            <th>University ID</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTableBody">
+
+                        <tr>
+                            <td>1</td>
+                            <td>Ahmed Mohamed</td>
+                            <td>2023001</td>
+                            <td>09:05 AM</td>
+                            <td><span class="badge bg-success">Present</span></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Sara Ali</td>
+                            <td>2023045</td>
+                            <td>09:20 AM</td>
+                            <td><span class="badge bg-warning text-dark">Late</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
